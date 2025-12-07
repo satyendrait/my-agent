@@ -14,14 +14,14 @@
  * limitations under the License.
  */
 
-package com.example.agent;
-
+package me.ss.agent;
 
 import com.google.adk.agents.BaseAgent;
 import com.google.adk.agents.LlmAgent;
 import com.google.adk.tools.Annotations.Schema;
 import com.google.adk.tools.FunctionTool;
 import com.google.adk.web.AdkWebServer;
+
 import java.text.Normalizer;
 import java.time.ZoneId;
 import java.time.ZonedDateTime;
@@ -31,7 +31,8 @@ import java.util.Map;
 public class CityTimeWeather {
 
   public static final BaseAgent ROOT_AGENT =
-      LlmAgent.builder()
+      LlmAgent
+          .builder()
           .name("multi_tool_agent")
           .model("gemini-2.0-flash-lite")
           .description("Agent to answer questions about the time and weather in a city.")
@@ -49,14 +50,19 @@ public class CityTimeWeather {
           description = "The name of the city for which to retrieve the current time")
       String city) {
     String normalizedCity =
-        Normalizer.normalize(city, Normalizer.Form.NFD)
+        Normalizer
+            .normalize(city, Normalizer.Form.NFD)
             .trim()
             .toLowerCase()
             .replaceAll("(\\p{IsM}+|\\p{IsP}+)", "")
             .replaceAll("\\s+", "_");
 
-    return ZoneId.getAvailableZoneIds().stream()
-        .filter(zid -> zid.toLowerCase().endsWith("/" + normalizedCity))
+    return ZoneId
+        .getAvailableZoneIds()
+        .stream()
+        .filter(zid -> zid
+            .toLowerCase()
+            .endsWith("/" + normalizedCity))
         .findFirst()
         .map(
             zid ->
@@ -67,7 +73,8 @@ public class CityTimeWeather {
                     "The current time in "
                         + city
                         + " is "
-                        + ZonedDateTime.now(ZoneId.of(zid))
+                        + ZonedDateTime
+                        .now(ZoneId.of(zid))
                         .format(DateTimeFormatter.ofPattern("HH:mm"))
                         + "."))
         .orElse(
@@ -91,7 +98,8 @@ public class CityTimeWeather {
           "The weather in New York is sunny with a temperature of 25 degrees Celsius (77 degrees"
               + " Fahrenheit).");
 
-    } else {
+    }
+    else {
       return Map.of(
           "status", "error", "report", "Weather information for " + city + " is not available.");
     }

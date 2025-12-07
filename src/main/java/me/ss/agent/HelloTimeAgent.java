@@ -1,4 +1,4 @@
-package com.example.agent;
+package me.ss.agent;
 
 import com.google.adk.agents.BaseAgent;
 import com.google.adk.agents.LlmAgent;

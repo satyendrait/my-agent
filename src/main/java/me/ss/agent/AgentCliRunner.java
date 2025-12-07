@@ -1,4 +1,4 @@
-package com.example.agent;
+package me.ss.agent;
 
 import static java.nio.charset.StandardCharsets.UTF_8;
 
@@ -20,7 +20,7 @@ public class AgentCliRunner {
     RunConfig runConfig = RunConfig
         .builder()
         .build();
-    InMemoryRunner runner = new InMemoryRunner(HelloTimeAgent.ROOT_AGENT);
+    InMemoryRunner runner = new InMemoryRunner(McpAgent.ROOT_AGENT);
 
     Session session = runner
         .sessionService()
