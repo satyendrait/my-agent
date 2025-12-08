@@ -20,7 +20,7 @@ public class AgentCliRunner {
     RunConfig runConfig = RunConfig
         .builder()
         .build();
-    InMemoryRunner runner = new InMemoryRunner(McpAgent.ROOT_AGENT);
+    InMemoryRunner runner = new InMemoryRunner(SummarizeCustomerAgent.ROOT_AGENT);
 
     Session session = runner
         .sessionService()
